@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Yield Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+        .container {
+            margin-top: 100px;
+            padding: 20px;
+            background: white;
+            width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+        }
+        button {
+            background: green;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌱 Crop Yield Predictor</h2>
+
+    <form method="POST">
+        <input type="number" name="rainfall" 
+       placeholder="Rainfall (mm)" 
+       value="{{ rainfall }}" required>
+
+        <input type="number" name="fertilizer" 
+       placeholder="Fertilizer (kg/acre)" 
+       value="{{ fertilizer }}" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction is not none %}
+        <h3>🌾 Yield: {{ prediction }} tons/hectare</h3>
+    {% endif %}
+</div>
+
+</body>
+</html>
